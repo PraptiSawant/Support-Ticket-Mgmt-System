@@ -1,4 +1,5 @@
 import { useState } from "react";
+import TicketDashBoard from "./components/TicketDashBoard";
 
 const API_URL = "https://localhost:7032/api";
 
@@ -63,17 +64,7 @@ export default function App() {
 
   // 1. LOGGED-IN VIEW
   if (user) {
-    return (
-      <div style={{ maxWidth: 600, margin: "40px auto", fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #ccc", paddingBottom: 10 }}>
-          <span>Logged in as: <b>{user.name}</b> ({user.role})</span>
-          <button onClick={handleLogout}>Logout</button>
-        </div>
-
-        <h2>Support Tickets Dashboard</h2>
-        <p></p>
-      </div>
-    );
+    return <TicketDashBoard user={user} onLogout={handleLogout} />;
   }
 
   return (
