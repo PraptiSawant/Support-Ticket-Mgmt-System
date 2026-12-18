@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 import TicketDashBoard from "./components/TicketDashBoard";
 
 const API_URL = "https://localhost:7032/api";
