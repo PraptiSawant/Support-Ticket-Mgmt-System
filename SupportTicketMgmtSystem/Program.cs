@@ -11,6 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite("Data Source=tickets.db"));
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddCors(opt => opt.AddDefaultPolicy(p =>
+    p.AllowAnyOrigin()
+     .AllowAnyHeader()
+     .AllowAnyMethod()));
+
 
 var jwtKey = builder.Configuration["JwtKey"]!;
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -58,6 +63,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors();
+app.UseAuthentication();
 
 app.UseAuthorization();
 
