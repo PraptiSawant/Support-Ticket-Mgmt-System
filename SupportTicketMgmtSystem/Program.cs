@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using SupportTicketMgmtSystem.Data;
 using SupportTicketMgmtSystem.Models;
 using SupportTicketMgmtSystem.Services;
+using SupportTicketMgmtSystem.Middleware;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -64,6 +65,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseMiddleware<ExceptionHandlingMiddleware>(); 
+app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseCors();
 app.UseAuthentication();
 
