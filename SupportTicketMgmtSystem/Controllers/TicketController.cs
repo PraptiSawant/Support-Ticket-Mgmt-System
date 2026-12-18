@@ -38,4 +38,41 @@ public class TicketController : ControllerBase
 
         return Ok(result);
     }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var ticket = await _ticketService.GetByIdAsync(id, CurrentUserId, CurrentUserRole);
+        if (ticket == null)
+            return NotFound(new { message = "Ticket not found." });
+
+        return Ok(ticket);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, UpdateTicketDto dto)
+    {
+        var (found, error) = await _ticketService.UpdateAsync(id, dto, CurrentUserId, CurrentUserRole);
+        if (!found)
+            return NotFound(new { message = "Ticket not found." });
+
+        if (error != null)
+            return BadRequest(new { message = error });
+
+        return NoContent();
+    }
+
+    [HttpPatch("{id}/status")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> ChangeStatus(int id, ChangeStatusDto dto)
+    {
+        var (found, error) = await _ticketService.ChangeStatusAsync(id, dto);
+        if (!found)
+            return NotFound(new { message = "Ticket not found." });
+
+        if (error != null)
+            return BadRequest(new { message = error });
+
+        return NoContent();
+    }
 }

@@ -9,6 +9,11 @@ public interface ITicketService
 {
     Task<TicketResponseDto> CreateAsync(CreateTicketDto dto, int userId);
     Task<PagedTicketsDto> GetAllAsync(int userId, string role, string? status, int page, int pageSize);
+    Task<TicketResponseDto?> GetByIdAsync(int id, int userId, string role);
+    Task<(bool Found, string? Error)> UpdateAsync(int id, UpdateTicketDto dto, int userId, string role);
+
+    Task<(bool Found, string? Error)> ChangeStatusAsync(int id, ChangeStatusDto dto);
+
 }
 public class TicketService : ITicketService
 {
@@ -49,6 +54,45 @@ public class TicketService : ITicketService
             .ToListAsync();
 
         return new PagedTicketsDto(items, totalCount, page, pageSize);
+    }
+
+    public async Task<TicketResponseDto?> GetByIdAsync(int id, int userId, string role)
+    {
+        var ticket = await _db.Tickets.Include(t => t.CreatedBy).FirstOrDefaultAsync(i => i.Id == id);
+
+        if (ticket == null || (role != "Admin" && ticket.CreatedById != userId))
+            return null;
+
+        return ToDto(ticket, ticket.CreatedBy?.Name ?? "Unknown");
+    }
+
+    public async Task<(bool Found, string? Error)> UpdateAsync(int id, UpdateTicketDto dto, int userId, string role)
+    {
+        var ticket = await _db.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+
+        if (ticket == null || (role != "Admin" && ticket.CreatedById != userId))
+            return (false, null);
+
+        if (ticket.Status != TicketStatus.Open)
+            return (true, "Only Open tickets can be edited.");
+
+        ticket.UpdateDetails(dto.Title, dto.Description);
+        await _db.SaveChangesAsync();
+        return (true, null);
+    }
+
+    public async Task<(bool Found, string? Error)> ChangeStatusAsync(int id, ChangeStatusDto dto)
+    {
+        var ticket = await _db.Tickets.FirstOrDefaultAsync(t => t.Id == id);
+        if (ticket == null)
+            return (false, null);
+
+        if (!Enum.TryParse<TicketStatus>(dto.Status, true, out var newStatus))
+            return (true, "Invalid status. Use Open, InProgress, or Closed.");
+
+        ticket.ChangeStatus(newStatus);
+        await _db.SaveChangesAsync();
+        return (true, null);
     }
 
     private static TicketResponseDto ToDto(Ticket t, string creatorName) =>
