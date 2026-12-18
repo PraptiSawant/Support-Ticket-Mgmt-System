@@ -77,7 +77,7 @@ public class AuthService : IAuthService
         return new AuthResponseDto(
             new JwtSecurityTokenHandler().WriteToken(token),
             user.Name,
-            user.Role
+            user.Role.ToString()
         );
     }
 }

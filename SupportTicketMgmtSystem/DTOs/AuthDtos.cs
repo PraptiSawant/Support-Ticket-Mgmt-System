@@ -17,5 +17,5 @@ public record LoginDto(
 public record AuthResponseDto(
     string Token,
     string Name,
-    UserRole Role
-);
+    string role
+    );

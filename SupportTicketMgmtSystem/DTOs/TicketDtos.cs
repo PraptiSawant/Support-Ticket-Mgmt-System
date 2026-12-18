@@ -25,3 +25,10 @@ public record TicketResponseDto(
     DateTime CreatedAt,
     DateTime UpdatedAt
 );
+
+public record PagedTicketsDto(
+    List<TicketResponseDto> Items,
+    int TotalCount,
+    int Page,
+    int PageSize
+);
