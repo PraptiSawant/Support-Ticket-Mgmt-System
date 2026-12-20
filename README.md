@@ -53,7 +53,7 @@ Configure the development-only signing key and optional seeded Admin credentials
 
 ```bash
 dotnet user-secrets init
-dotnet user-secrets set "JwtKey" "dev-only-change-this-to-a-32-plus-char-random-key"
+dotnet user-secrets set "JwtKey" "MySuperSecretKeyForSupportTickets12345!"
 dotnet user-secrets set "SeedAdmin:Email" "admin@support.com"
 dotnet user-secrets set "SeedAdmin:Password" "Admin@123"
 
