@@ -281,7 +281,6 @@ export default function TicketDashboard({ user, onLogout }) {
             <table border="1" cellPadding="8" style={{ width: "100%", borderCollapse: "collapse", marginTop: 10 }}>
               <thead>
                 <tr>
-                  <th>ID</th>
                   <th>Title</th>
                   <th>Status</th>
                   <th>Created By</th>
@@ -292,7 +291,6 @@ export default function TicketDashboard({ user, onLogout }) {
               <tbody>
                 {tickets.map((t) => (
                   <tr key={t.id}>
-                    <td>{t.id}</td>
                     <td>{t.title}</td>
                     <td>{t.status}</td>
                     <td>{t.createdByName}</td>
