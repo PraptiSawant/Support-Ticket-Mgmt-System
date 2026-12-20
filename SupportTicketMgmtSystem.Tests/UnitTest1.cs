@@ -23,6 +23,7 @@ public class CustomWebAppFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.UseSetting("JwtKey", "test-only-signing-key-at-least-32-characters-long";
         builder.ConfigureServices(services =>
         {
             var descriptor = services.SingleOrDefault(
