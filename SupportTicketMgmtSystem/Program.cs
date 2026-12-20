@@ -19,7 +19,10 @@ builder.Services.AddCors(opt => opt.AddDefaultPolicy(p =>
      .AllowAnyMethod()));
 
 
-var jwtKey = builder.Configuration["JwtKey"]!;
+var jwtKey = builder.Configuration["JwtKey"];
+if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
+    throw new InvalidOperationException("Set JwtKey (at least 32 characters) via user-secrets or environment variables.");
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(opt =>
     {
@@ -46,11 +49,14 @@ using (var scope = app.Services.CreateScope())
 
     if (!db.Users.Any(u => u.Role == UserRole.Admin))
     {
+        var adminEmail = builder.Configuration["SeedAdmin:Email"] ?? "admin@support.com";
+        var adminPassword = builder.Configuration["SeedAdmin:Password"] ?? "Admin@123";
+
         db.Users.Add(new User
         {
             Name = "Admin",
-            Email = "admin@support.com",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+            Email = adminEmail,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(adminPassword),
             Role = UserRole.Admin
         });
         db.SaveChanges();
