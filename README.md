@@ -46,7 +46,7 @@ SupportTicketMgmtSystem/
 ```bash
 cd SupportTicketMgmtSystem
 dotnet restore
-
+```
 
 
 Configure the development-only signing key and optional seeded Admin credentials (neither is stored in `appsettings.json`):
@@ -56,9 +56,11 @@ dotnet user-secrets init
 dotnet user-secrets set "JwtKey" "MySuperSecretKeyForSupportTickets12345!"
 dotnet user-secrets set "SeedAdmin:Email" "admin@support.com"
 dotnet user-secrets set "SeedAdmin:Password" "Admin@123"
+```
 
 Apply migrations and start the API:
 
+```bash
 dotnet ef database update
 dotnet run
 ```
